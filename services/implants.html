@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <link rel="icon" type="image/svg+xml" href="/gldanis-smile/favicon.svg" />
+
+    <!-- Runs before the first paint, so the page never flashes in the wrong theme. Keep in sync with src/core/theme. -->
+    <script>
+      (function () {
+        var theme = null
+        try { theme = localStorage.getItem('gldanis-smile-theme') } catch (error) { /* Storage can be blocked. */ }
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#05080f' : '#f5f7fa'
+      })()
+    </script>
+
+    <!-- Georgian defaults for crawlers that do not run JavaScript. build/seo.ts writes them per page at build time, src/hooks/useSeo.ts updates them in the browser. -->
+    <title>იმპლანტაცია | გლდანის სმაილი</title>
+    <meta name="description" content="დაკარგული კბილის ჩანაცვლება მყარი და ბუნებრივი იმპლანტით. იმპლანტი კბილის ფესვს ანაცვლებს და გვირგვინის მყარ საყრდენად იქცევა. მკურნალობა ეტაპობრივად, ინდივიდუალური შეფასებით იგეგმება." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gldani’s Smile" />
+    <meta property="og:title" content="იმპლანტაცია | გლდანის სმაილი" />
+    <meta property="og:description" content="დაკარგული კბილის ჩანაცვლება მყარი და ბუნებრივი იმპლანტით. იმპლანტი კბილის ფესვს ანაცვლებს და გვირგვინის მყარ საყრდენად იქცევა. მკურნალობა ეტაპობრივად, ინდივიდუალური შეფასებით იგეგმება." />
+    <meta property="og:image" content="https://airshock72.github.io/gldanis-smile/images/og-image.jpg" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@graph":[{"@type":"Dentist","@id":"https://airshock72.github.io/gldanis-smile/#clinic","name":"გლდანის სმაილი","alternateName":["Gldani’s Smile","გლდანის სმაილი","Gldanis \"smile\""],"description":"გლდანის სმაილი — სტომატოლოგიური კლინიკა გლდანში, ილია ვეკუას ქ. 23. იმპლანტაცია, სრული ყბის რეაბილიტაცია ცირკონის გვირგვინებით, მკურნალობა, წმენდა და გათეთრება. ყოველდღე 10:00–20:00.","url":"https://airshock72.github.io/gldanis-smile/","image":"https://airshock72.github.io/gldanis-smile/images/og-image.jpg","logo":"https://airshock72.github.io/gldanis-smile/favicon.svg","telephone":"+995 598 32 04 51","email":"dentistmaisuradze@gmail.com","address":{"@type":"PostalAddress","streetAddress":"23 Ilia Vekua Street","addressLocality":"Tbilisi","addressRegion":"Gldani","postalCode":"0167","addressCountry":"GE"},"geo":{"@type":"GeoCoordinates","latitude":41.7926167,"longitude":44.8174438},"hasMap":"https://www.google.com/maps/place/Gldanis+%22smile%22/@41.7926167,44.8174438,19z/data=!4m15!1m8!3m7!1s0x40446d05d1fd156b:0x6f060fb601181a75!2sGldanis+%22smile%22!8m2!3d41.7926167!4d44.8174438!10e1!16s%2Fg%2F11ynbclqd4!3m5!1s0x40446d05d1fd156b:0x6f060fb601181a75!8m2!3d41.7926167!4d44.8174438!16s%2Fg%2F11ynbclqd4!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D","areaServed":["Gldani","Tbilisi"],"sameAs":["https://www.facebook.com/qristismile/"],"knowsAbout":["სრული ყბის რეაბილიტაცია","იმპლანტაცია","თერაპიული მკურნალობა","პროფესიული წმენდა","კბილების გათეთრება"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}},{"@type":"WebSite","@id":"https://airshock72.github.io/gldanis-smile/#website","name":"Gldani’s Smile","url":"https://airshock72.github.io/gldanis-smile/","inLanguage":["ka","en"]},{"@type":"MedicalProcedure","name":"იმპლანტაცია","description":"იმპლანტი კბილის ფესვს ანაცვლებს და გვირგვინის მყარ საყრდენად იქცევა. მკურნალობა ეტაპობრივად, ინდივიდუალური შეფასებით იგეგმება.","url":"https://airshock72.github.io/gldanis-smile/services/implants","howPerformed":"კონსულტაცია და დაგეგმვა, იმპლანტის ჩადგმა, გვირგვინი იმპლანტზე","provider":{"@id":"https://airshock72.github.io/gldanis-smile/#clinic"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"მთავარი","item":"https://airshock72.github.io/gldanis-smile/"},{"@type":"ListItem","position":2,"name":"სერვისები","item":"https://airshock72.github.io/gldanis-smile/#services"},{"@type":"ListItem","position":3,"name":"იმპლანტაცია","item":"https://airshock72.github.io/gldanis-smile/services/implants"}]}]}</script>
+    <script type="module" crossorigin src="/gldanis-smile/assets/index-DKYqY21c.js"></script>
+    <link rel="modulepreload" crossorigin href="/gldanis-smile/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/gldanis-smile/assets/vendor-react-Bm2u2f2G.js">
+    <link rel="modulepreload" crossorigin href="/gldanis-smile/assets/vendor-gsap-BVYBUyHp.js">
+    <link rel="modulepreload" crossorigin href="/gldanis-smile/assets/vendor-4sJCyXpp.js">
+    <link rel="stylesheet" crossorigin href="/gldanis-smile/assets/index-DCdpHnU6.css">
+    <link rel="canonical" href="https://airshock72.github.io/gldanis-smile/services/implants" />
+    <link rel="alternate" hreflang="ka" href="https://airshock72.github.io/gldanis-smile/services/implants" />
+    <link rel="alternate" hreflang="en" href="https://airshock72.github.io/gldanis-smile/en/services/implants" />
+    <link rel="alternate" hreflang="x-default" href="https://airshock72.github.io/gldanis-smile/services/implants" />
+    <meta property="og:url" content="https://airshock72.github.io/gldanis-smile/services/implants" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
