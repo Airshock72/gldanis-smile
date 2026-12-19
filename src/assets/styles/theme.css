@@ -1,0 +1,258 @@
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  /* Brand: ink for weight, one neon mint for light, a violet echo for depth. */
+  --color-primary: #0b1220;
+  --color-primary-dark: #05080f;
+  --color-primary-light: #e8edf5;
+  --color-neon: #00c9b7;
+  --color-neon-soft: #b8f5ee;
+  --color-violet: #6d5dfc;
+  --color-accent: #00b3a4;
+
+  /* Neutral */
+  --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-soft: #eef2f7;
+  --color-heading: #0b1220;
+  --color-ink: #1c2536;
+  /* Passes WCAG AA (4.5:1) on the page and on cards. */
+  --color-ink-muted: #4d586c;
+  --color-line: #dfe4ec;
+  --color-danger: #c03a4a;
+
+  /* Typography */
+  --font-heading: 'Manrope Variable', 'Noto Sans Georgian Variable', sans-serif;
+  --font-body: 'Inter Variable', 'Noto Sans Georgian Variable', sans-serif;
+  --default-font-family: var(--font-body);
+
+  --text-hero: clamp(2.75rem, 1.2rem + 5.6vw, 6rem);
+  --text-hero--line-height: 1.02;
+  --text-section: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+  --text-section--line-height: 1.08;
+  --text-card: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-card--line-height: 1.3;
+  --text-lead: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1.3;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 34px;
+
+  --shadow-soft: 0 6px 24px rgba(11, 18, 32, 0.05);
+  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.04), 0 12px 36px rgba(11, 18, 32, 0.06);
+  --shadow-hover: 0 24px 60px rgba(11, 18, 32, 0.14);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-neon: pulse-neon 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { translate: -50% 0; }
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-neon) 55%, transparent); }
+    50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-neon) 0%, transparent); }
+  }
+}
+
+:root {
+  color-scheme: light;
+
+  /* How strongly neon glows. Light pages need far less than dark ones. */
+  --glow: 0.35;
+  --neon-rgb: 0, 201, 183;
+  --violet-rgb: 109, 93, 252;
+
+  --gradient-page:
+    radial-gradient(50vmax 40vmax at 100% -5%, rgba(var(--neon-rgb), 0.10) 0%, transparent 70%),
+    radial-gradient(45vmax 45vmax at -10% 40%, rgba(var(--violet-rgb), 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #f7f9fc 0%, #f2f5f9 100%);
+  --gradient-dark: linear-gradient(150deg, #0b1220 0%, #070b15 55%, #05080f 100%);
+  --gradient-section: linear-gradient(180deg, transparent 0%, rgba(var(--neon-rgb), 0.05) 50%, transparent 100%);
+  --gradient-title: linear-gradient(180deg, #0b1220 30%, #34415a 100%);
+  --gradient-neon: linear-gradient(100deg, #00c9b7 0%, #3ad7ff 50%, #6d5dfc 100%);
+
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(11, 18, 32, 0.07);
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --grid-line: rgba(11, 18, 32, 0.055);
+
+  --button-bg: #0b1220;
+  --button-ink: #ffffff;
+  --field: rgba(11, 18, 32, 0.04);
+  --field-hover: rgba(11, 18, 32, 0.07);
+  --field-border: rgba(11, 18, 32, 0.14);
+
+  --container-width: 1280px;
+  --container-padding: 20px;
+  --header-height: 64px;
+  /* The header floats: this is its height plus the gaps above and below it. */
+  --header-space: 92px;
+}
+
+/* Same tokens, so components need no dark styles of their own. */
+/* On :root for the whole page, or on any element (footer, dark panels) to scope the dark tokens to it. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --glow: 1;
+  --neon-rgb: 60, 242, 220;
+  --violet-rgb: 139, 125, 255;
+
+  --color-primary: #3cf2dc;
+  --color-primary-light: #0f1726;
+  --color-neon: #3cf2dc;
+  --color-neon-soft: #0e3b3a;
+  --color-violet: #8b7dff;
+  --color-accent: #3cf2dc;
+  --color-background: #05080f;
+  --color-surface: #0c121e;
+  --color-surface-soft: #111a29;
+  --color-heading: #f2f6fc;
+  --color-ink: #cfd8e6;
+  --color-ink-muted: #94a0b5;
+  --color-line: rgba(148, 160, 181, 0.16);
+  --color-danger: #ff8a97;
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --gradient-page:
+    radial-gradient(50vmax 40vmax at 100% -5%, rgba(var(--neon-rgb), 0.09) 0%, transparent 70%),
+    radial-gradient(45vmax 45vmax at -10% 40%, rgba(var(--violet-rgb), 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #060a12 0%, #04070d 100%);
+  --gradient-dark: linear-gradient(150deg, #0c1322 0%, #080d18 55%, #04070d 100%);
+  --gradient-section: linear-gradient(180deg, transparent 0%, rgba(var(--neon-rgb), 0.04) 50%, transparent 100%);
+  --gradient-title: linear-gradient(180deg, #ffffff 30%, #a9b6cc 100%);
+
+  --card-bg: rgba(13, 20, 33, 0.72);
+  --card-border: rgba(148, 160, 181, 0.12);
+  --glass: rgba(8, 13, 23, 0.7);
+  --glass-border: rgba(148, 160, 181, 0.14);
+  --grid-line: rgba(148, 160, 181, 0.07);
+
+  --button-bg: #3cf2dc;
+  --button-ink: #05080f;
+  --field: rgba(148, 160, 181, 0.07);
+  --field-hover: rgba(148, 160, 181, 0.12);
+  --field-border: rgba(148, 160, 181, 0.22);
+}
+
+/* Georgian words run longer and the letters sit taller, so large headings step down and open up. */
+:root:lang(ka) {
+  --text-hero: clamp(2.25rem, 1.1rem + 4.3vw, 4.75rem);
+  --text-hero--line-height: 1.16;
+  --text-section: clamp(1.75rem, 1.35rem + 1.7vw, 2.875rem);
+  --text-section--line-height: 1.24;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --container-padding: 40px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+@utility section-y {
+  padding-block: 80px;
+
+  @media (width >= 48rem) {
+    padding-block: 112px;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 140px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-background);
+  }
+
+  /* A fixed layer instead of background-attachment: fixed, which iOS ignores. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--gradient-page);
+  }
+
+  body {
+    color: var(--color-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+
+  h3 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  :is(h1, h2, h3):lang(ka) {
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: var(--header-space);
+  }
+
+  /* Sections have enough padding of their own to clear the floating header. */
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: #05080f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

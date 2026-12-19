@@ -1,0 +1,231 @@
+@layer components {
+  .card-surface {
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+  }
+
+  /*
+    A neon edge and a soft light that follow the pointer. useSpotlight writes --mx and --my.
+    The edge is a gradient border cut out with a mask, so the card keeps its own background.
+  */
+  .card-neon {
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    &::before {
+      z-index: -1;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--neon-rgb), calc(0.07 + 0.05 * var(--glow))), transparent 65%);
+    }
+
+    &::after {
+      padding: 1px;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--neon-rgb), 0.9), rgba(var(--violet-rgb), 0.45) 45%, transparent 75%);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    &:hover::before,
+    &:hover::after,
+    &:focus-within::before,
+    &:focus-within::after {
+      opacity: 1;
+    }
+  }
+
+  .icon-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    background: var(--color-surface-soft);
+    color: var(--color-heading);
+    transition:
+      rotate 0.4s var(--ease-premium),
+      scale 0.4s var(--ease-premium),
+      color 0.3s ease,
+      box-shadow 0.4s ease,
+      border-color 0.3s ease;
+  }
+
+  .group:hover .icon-badge {
+    rotate: -6deg;
+    scale: 1.06;
+    border-color: rgba(var(--neon-rgb), 0.5);
+    color: var(--color-accent);
+    box-shadow: 0 0 calc(22px * var(--glow) + 6px) rgba(var(--neon-rgb), calc(0.18 + 0.2 * var(--glow)));
+  }
+
+  /* Small uppercase label above a heading, with a lit dot. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--color-neon);
+      box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.9);
+    }
+
+    &:lang(ka) {
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 6px 14px 6px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-neon);
+    animation: var(--animate-pulse-neon);
+  }
+
+  /* On each word or letter too: SplitText wraps them, and a background does not clip through the wrappers. */
+  .text-gradient,
+  .text-gradient .split-part {
+    background: var(--gradient-title);
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The gradient stops at the edge of the box, and Georgian letters hang below it. */
+  .text-gradient,
+  .text-gradient .split-part,
+  .text-neon,
+  .text-neon .split-part {
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+  }
+
+  /* Once split, only the parts are painted. */
+  .text-gradient:has(.split-part),
+  .text-neon:has(.split-part) {
+    background: none;
+  }
+
+  .text-neon,
+  .text-neon .split-part {
+    background: var(--gradient-neon);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 calc(18px * var(--glow)) rgba(var(--neon-rgb), calc(0.25 + 0.3 * var(--glow))));
+  }
+
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--neon-rgb), 0.8), rgba(var(--violet-rgb), 0.6), transparent);
+    box-shadow: 0 0 calc(12px * var(--glow) + 2px) rgba(var(--neon-rgb), 0.6);
+  }
+
+  .aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+
+  /* Hairline grid that fades out towards the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  }
+
+  .neon-stroke {
+    filter: drop-shadow(0 0 calc(8px * var(--glow) + 2px) rgba(var(--neon-rgb), calc(0.45 + 0.4 * var(--glow))));
+  }
+
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+
+    .marquee:hover & {
+      animation-play-state: paused;
+    }
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-line);
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    .faq-icon {
+      transition: rotate 0.4s var(--ease-premium), color 0.3s ease;
+    }
+
+    &[open] .faq-icon {
+      rotate: 45deg;
+      color: var(--color-accent);
+    }
+
+    /* The answer slides open where the browser can animate to auto height. */
+    &::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.5s var(--ease-premium),
+        content-visibility 0.5s allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
